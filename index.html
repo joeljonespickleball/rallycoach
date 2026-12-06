@@ -129,18 +129,25 @@ function saveQueue(q){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(q))}catc
 function renderQueueBar(){let bar=document.getElementById('queueBar');if(!bar)return;let n=loadQueue().length;let modalOpen=document.getElementById('modal')?.classList.contains('open');bar.style.display=n&&!modalOpen?'flex':'none';let t=document.getElementById('queueText');if(t)t.innerHTML=`<b>${n} change${n===1?'':'s'} waiting to sync</b> — uploads automatically when you're back online.`}
 function isNetworkError(e){return /failed to fetch|network|load failed/i.test(String((e&&e.message)||e||''))}
 function knownOffline(){return typeof wasOffline!=='undefined'&&wasOffline}
+const ORG_TABLES=['players','lessons','lesson_packages','evaluations','coaching_notes'];
+/* P0: tables with an organization_id column. Direct updates get a
+   belt-and-braces .eq('organization_id', RC.org) in addition to RLS.
+   lesson_attendance and package_transactions have NO organization_id
+   column, so no org filter can be added there — they stay guarded by
+   RLS via their parent lesson/package, plus the RPC membership checks
+   in rallycoach-p0-membership-checks.sql. */
 async function executeJob(job){
   try{
     if(job.type==='insert'){let r=await sb.from(job.payload.table).insert(job.payload.row);if(r.error&&r.error.code==='23505'&&job.payload.row.id){let ex=await sb.from(job.payload.table).select('id').eq('id',job.payload.row.id);if(ex.data&&ex.data.length)return null}return r.error||null}
-    if(job.type==='update'){let r=await sb.from(job.payload.table).update(job.payload.row).eq('id',job.payload.id).select('id');if(r.error)return r.error;if(!r.data||!r.data.length)return{message:'Update did not save — no matching record was changed in the database'};return null}
+    if(job.type==='update'){let q=sb.from(job.payload.table).update(job.payload.row).eq('id',job.payload.id);if(ORG_TABLES.includes(job.payload.table)&&window.RC&&RC.org)q=q.eq('organization_id',RC.org);let r=await q.select('id');if(r.error)return r.error;if(!r.data||!r.data.length)return{message:'Update did not save — no matching record was changed in the database'};return null}
     if(job.type==='rpc'){let r=await sb.rpc(job.payload.name,job.payload.params);return r.error||null}
     if(job.type==='evaluation'){
       const rows=job.payload.rows;
-      const ex=await sb.from('evaluations').select('id,skill_name').eq('player_id',job.payload.playerId).eq('evaluation_date',job.payload.date);
+      const ex=await sb.from('evaluations').select('id,skill_name').eq('player_id',job.payload.playerId).eq('evaluation_date',job.payload.date).eq('organization_id',RC.org);
       if(ex.error)return ex.error;
       const exBy={};(ex.data||[]).forEach(r=>{exBy[r.skill_name]=r.id});
       const ins=[];
-      for(const row of rows){const eid=exBy[row.skill_name];if(eid){const u=await sb.from('evaluations').update({score:row.score,comments:row.comments}).eq('id',eid);if(u.error)return u.error}else ins.push(row)}
+      for(const row of rows){const eid=exBy[row.skill_name];if(eid){const u=await sb.from('evaluations').update({score:row.score,comments:row.comments}).eq('id',eid).eq('organization_id',RC.org).select('id');if(u.error)return u.error;if(!u.data||!u.data.length)return{message:'Evaluation did not save — no matching record was changed in the database'}}else ins.push(row)}
       if(ins.length){let r=await sb.from('evaluations').insert(ins);if(r.error)return r.error}
       return null;
     }
@@ -290,7 +297,9 @@ renderAll();
 <script>
 const SUPABASE_URL='https://svwixvsafqhcvaoeplkm.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XOjBLg3WrRTCvdlGVYmnow_ScX9o979';
-const EXPECTED_ORG='192b6727-016e-484b-91ae-8dd9b5b338b6';
+/* P0 multi-coach: no hardcoded organization. RC.org is set from the
+   signed-in user's own coach_memberships row (see rcBoot / rcSelectOrg).
+   The previous hardcoded-org constant (Joel's org) was removed. */
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 window.sb=sb;
 const RC={ready:false,org:null,user:null,F:null,D:null,balance:{}};
@@ -379,15 +388,30 @@ async function rcBoot(session){
     document.getElementById('verifyDetail').innerHTML='<p class="bad">Access denied — this account has no RallyCoach membership. The app stays locked.</p>';
     return;
   }
-  const mrow=mem.data.find(r=>r.organization_id===EXPECTED_ORG);
-  if(!mrow){
-    rowsEl.innerHTML='<tr><td>coach_memberships</td><td class="bad">Membership found, but not for the expected RallyCoach organization</td></tr>';
-    document.getElementById('verifyDetail').innerHTML='<p class="bad">Access denied — this account is not a member of the expected organization. The app stays locked.</p>';
-    document.getElementById('continueBtn').disabled=true;
-    return;
-  }
+  /* P0 multi-coach: no hardcoded organization. Accept any org this user
+     is a member of. One membership -> open it directly. More than one ->
+     show an org picker and load nothing until one is chosen. No membership
+     (handled above) stays locked. The org is session-only: it is never
+     stored in localStorage, so a later sign-in on a shared device starts
+     from the picker again. */
+  const seenOrg={};RC.memberships=mem.data.filter(r=>{if(seenOrg[r.organization_id])return false;seenOrg[r.organization_id]=true;return true});
+  if(RC.memberships.length===1){await rcVerifyAndLoad(RC.memberships[0]);return;}
+  document.getElementById('continueBtn').disabled=true;
+  const orgs=await sb.from('organizations').select('id,name').in('id',RC.memberships.map(r=>r.organization_id));
+  const names={};(orgs.data||[]).forEach(o=>{names[o.id]=o.name});
+  RC.orgNames=names;
+  document.getElementById('verifyDetail').innerHTML='<p><b>You belong to more than one club.</b> Choose which one to open:</p>'+RC.memberships.map(r=>'<button class="btn" style="width:100%;margin:6px 0" onclick="rcSelectOrg(\''+r.organization_id+'\')">'+esc(names[r.organization_id]||r.organization_id)+' · '+esc(r.role||'coach')+'</button>').join('')+'<p class="hint">To switch clubs, sign out and sign back in.</p>';
+}
+async function rcSelectOrg(orgId){
+  const mrow=(RC.memberships||[]).find(r=>r.organization_id===orgId);
+  if(!mrow){toast('That club is not available for this account');return;}
+  document.getElementById('verifyDetail').innerHTML='<p>Opening '+esc((RC.orgNames||{})[orgId]||orgId)+'…</p>';
+  await rcVerifyAndLoad(mrow);
+}
+async function rcVerifyAndLoad(mrow){
+  const rowsEl=document.getElementById('verifyRows');rowsEl.innerHTML='';
   RC.org=mrow.organization_id;
-  let detail='<p><b class="ok">Membership confirmed:</b> organization '+RC.org+' · role '+esc(mrow.role)+'</p>';
+  let detail='<p><b class="ok">Membership confirmed:</b> organization '+RC.org+((RC.orgNames&&RC.orgNames[RC.org])?' ('+esc(RC.orgNames[RC.org])+')':'')+' · role '+esc(mrow.role)+'</p>';
   const D={};
   for(const t of RC_TABLES){
     const err=await verifyCols(t);
@@ -405,7 +429,7 @@ async function rcBoot(session){
   const failed=RC_TABLES.filter(t=>!D[t]);
   if(failed.length)detail+='<p class="bad">Schema check failed for: '+failed.join(', ')+' — access is blocked until this is fixed.</p>';
   if(loadFailed)detail+='<p class="bad">Data load failed — '+esc(loadFailed.join('; '))+' Access is blocked so an empty-looking dashboard is not mistaken for real data.</p>';
-  if(!RC.ready)document.getElementById('continueBtn').disabled=true;
+  document.getElementById('continueBtn').disabled=!RC.ready; /* P0: re-enable after org-picker path, which disabled it while choosing */
   document.getElementById('verifyDetail').innerHTML=detail;
 }
 function rcContinue(){if(!window.RC||!RC.ready){return}document.getElementById('authGate').classList.add('hidden');document.body.classList.remove('locked');document.getElementById('signOutBar').style.display='block';if(typeof processQueue==='function')processQueue()}
