@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#123b35">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RallyCoach">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<title>RallyCoach — Courtside coaching</title>
+<style>
+:root{--ink:#172d29;--muted:#71817c;--green:#155b4d;--green2:#0d3b33;--lime:#d9f36a;--mint:#e6f1eb;--bg:#f4f6f3;--card:#fff;--line:#e3e9e4;--amber:#f3bd55;--red:#d96b61;--shadow:0 10px 30px rgba(20,55,45,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh;padding-bottom:86px}
+.top{position:relative;overflow:hidden;background:radial-gradient(circle at 92% 15%,rgba(217,243,106,.16),transparent 25%),linear-gradient(115deg,#0d332d,#155b4d 72%,#1b6c59);color:#fff;padding:20px 20px 30px;border-radius:0 0 28px 28px}.top:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff16;border-radius:50%;right:-70px;bottom:-160px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06;pointer-events:none}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.brandlock{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:13px;background:var(--lime);color:#153c32;display:grid;place-items:center;font-size:23px;box-shadow:0 5px 15px #071f1a44}.brand{font-weight:900;font-size:21px;letter-spacing:-.8px}.brand span{color:var(--lime)}.tagline{font-size:10px;letter-spacing:1.7px;font-weight:750;color:#c8ddd4;margin-top:1px}.pill{font-size:11px;border:1px solid #ffffff35;background:#ffffff10;border-radius:30px;padding:7px 11px;color:#eaf3ee;white-space:nowrap}.welcome{margin-top:27px;position:relative;z-index:1;max-width:700px}.welcome small{color:#c5ddd3;font-size:10px;font-weight:800;letter-spacing:1.8px}.welcome h1{font-size:clamp(27px,4vw,39px);line-height:1.08;margin:8px 0 9px;letter-spacing:-1.3px;max-width:600px}.welcome p{margin:0;color:#d1e1da;font-size:14px}.content{padding:18px 16px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-1px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:var(--mint);right:-14px;bottom:-20px}.stat small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.2px}.stat strong{display:block;font-size:28px;margin-top:5px;letter-spacing:-1px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 2px 11px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.4px}.subtle{color:var(--muted);font-size:12px}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;background:var(--green);color:white;box-shadow:0 4px 12px #155b4d20;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.btn.secondary{background:#e8f1eb;color:var(--green);box-shadow:none}.btn.lime{background:var(--lime);color:#18392f;box-shadow:none}.btn.small{padding:9px 12px;font-size:12px}.search{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px 15px;background:white;outline:none}.search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#6aab94;box-shadow:0 0 0 3px #dcefe5}.client{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);cursor:pointer}.client:last-child{border-bottom:0}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900}.grow{flex:1;min-width:0}.grow strong{display:block;font-size:14px}.grow small{color:var(--muted);font-size:11px}.badge{font-size:10px;font-weight:800;border-radius:30px;padding:6px 9px;background:#e8f4e9;color:#27724f;white-space:nowrap}.badge.watch{background:#fff2d9;color:#93620c}.bar{height:6px;background:#edf1ed;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#53a78a,#b6d96c);border-radius:9px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));}.navinner{width:min(900px,100%);display:flex;justify-content:space-around;overflow-x:auto}.nav button{background:none;border:0;color:#84928d;font-size:10px;font-weight:700;padding:6px 12px;display:grid;gap:3px;justify-items:center;min-width:60px}.nav button b{font-size:21px;font-weight:500;line-height:1}.nav button.active{color:var(--green)}.nav button.active b{color:var(--green)}.view{display:none}.view.active{display:block}.two{display:grid;grid-template-columns:1fr;gap:12px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:800;color:#52655e}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:11px;padding:12px;background:white;width:100%;color:var(--ink)}textarea{min-height:90px;resize:vertical}.skillrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.skillrow select{width:78px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.empty{padding:25px;text-align:center;color:var(--muted)}.back{background:none;border:0;color:var(--green);font-weight:800;padding:0 0 13px}.profilehead{display:flex;gap:12px;align-items:center}.profilehead .avatar{width:54px;height:54px;font-size:18px}.profilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.mini{background:#f4f8f5;border:1px solid #edf2ee;border-radius:12px;padding:12px}.mini small{color:var(--muted);display:block;font-size:11px}.mini strong{font-size:20px}.lesson{border-left:3px solid #78b99a;padding:2px 0 4px 13px;margin:14px 0}.lesson strong{display:block}.lesson small{color:var(--muted)}.hint{font-size:11px;color:var(--muted);margin-top:8px}.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#173b31;color:white;padding:11px 16px;border-radius:12px;display:none;z-index:10;box-shadow:0 6px 25px #0002;font-size:13px}.modal{position:fixed;inset:0;background:#102a2580;display:none;align-items:flex-end;justify-content:center;z-index:8}.modal.open{display:flex}.sheet{background:var(--bg);border-radius:22px 22px 0 0;padding:20px;width:min(650px,100%);max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheethead h2{margin:0;letter-spacing:-.5px}.close{border:0;background:#e4ebe5;border-radius:50%;width:36px;height:36px;font-size:20px;color:var(--ink)}
+@media(min-width:700px){.top{padding:25px 34px 34px;border-radius:0 0 30px 30px}.content{padding:25px 30px}.stats{grid-template-columns:repeat(4,1fr);gap:14px}.two{grid-template-columns:1fr 1fr}.nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);padding:8px;background:#ffffffed}.app{padding-bottom:20px}.welcome{margin-top:31px}.welcome h1{font-size:38px}.stat,.card{padding:18px}.navinner{width:min(900px,100%)}.nav button{font-size:11px;padding:8px 18px}.nav button b{font-size:22px}}
+@media(min-width:1000px){.top{padding-left:max(42px,calc((100vw - 1320px)/2));padding-right:max(42px,calc((100vw - 1320px)/2))}.content{padding:30px 42px}.stats{gap:16px}.stat strong{font-size:31px}.card{border-radius:19px}}
+@media print{.top,.nav,.actions,.btn,.back{display:none!important}.app{padding:0}.view{display:none!important}#reports{display:block!important}.content{padding:0}.card{box-shadow:none}}
+
+body.locked .app{display:none}
+#authGate{position:fixed;inset:0;z-index:200;background:linear-gradient(115deg,#0d332d,#155b4d 72%,#1b6c59);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 14px}
+#authGate.hidden{display:none}
+.authcard{background:#fff;border-radius:19px;box-shadow:0 10px 30px rgba(20,55,45,.18);max-width:560px;width:100%;padding:24px;margin:auto}
+.authcard h1{margin:0 0 4px;font-size:24px;letter-spacing:-.5px}
+.authcard h1 span{color:var(--green)}
+.authcard .sub{color:var(--muted);margin:0 0 16px}
+.authcard label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+.authcard input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfb}
+.authbtn{width:100%;margin-top:16px;background:var(--lime);color:#153c32;border:0;border-radius:12px;padding:12px;font-weight:800}
+.authbtn:disabled{opacity:.6}
+.autherr{color:#b3402f;background:#fdeeea;border:1px solid #f3c4bc;border-radius:10px;padding:9px 11px;margin-top:12px;display:none}
+#verifyPanel{display:none}
+#verifyPanel table{width:100%;border-collapse:collapse;font-size:13px}
+#verifyPanel td,#verifyPanel th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#verifyPanel .ok{color:#155b4d;font-weight:800}
+#verifyPanel .bad{color:#b3402f;font-weight:800}
+#verifyPanel pre{background:#0d332d;color:#d9f36a;border-radius:10px;padding:10px;overflow:auto;font-size:11px;max-height:180px}
+.authrow{display:flex;gap:10px;margin-top:16px}
+.authrow button{flex:1;border-radius:12px;padding:11px;font-weight:800;border:1px solid var(--line);background:#fff}
+.authrow .go{background:var(--lime);border:0;color:#153c32}
+#signOutBar{position:fixed;top:10px;right:10px;z-index:150;display:none}
+#signOutBar button{background:#0d332d;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;box-shadow:0 5px 15px rgba(7,31,26,.3)}
+#offlineBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:400;background:#8a5a00;color:#fff;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:700;box-shadow:0 5px 15px rgba(7,31,26,.3);display:none;max-width:calc(100vw - 24px);text-align:center}
+#updateBar{position:fixed;left:12px;right:12px;bottom:172px;z-index:310;background:#0d332d;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;align-items:center;gap:10px}
+#updateBar .grow{flex:1;font-size:13px}
+#updateBtn{background:#d9f36a;color:#153c32;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
+#updateLater{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:10px 12px}
+#queueBar{position:fixed;left:12px;right:12px;bottom:96px;z-index:305;background:#173b31;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;align-items:center;gap:10px}
+#queueBar .grow{flex:1;font-size:13px}
+#queueSync{background:#d9f36a;color:#153c32;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
+</style></head>
+<body class="locked"><div id="authGate"><div class="authcard">
+<div id="authForm">
+<h1>Rally<span>Coach</span></h1>
+<p class="sub">Sign in with your coach account to open your dashboard.</p>
+<label for="authEmail">Email</label>
+<input id="authEmail" type="email" autocomplete="username" placeholder="you@example.com">
+<label for="authPass">Password</label>
+<input id="authPass" type="password" autocomplete="current-password" placeholder="Your password">
+<button class="authbtn" id="authBtn" onclick="rcSignIn()">Sign in</button>
+<div class="autherr" id="authErr"></div>
+</div>
+<div id="verifyPanel">
+<h1>Connection <span>check</span></h1>
+<p class="sub" id="verifyWho">Verifying your account…</p>
+<table><thead><tr><th>Table</th><th>Result</th></tr></thead><tbody id="verifyRows"></tbody></table>
+<div id="verifyDetail"></div>
+<div class="authrow"><button onclick="rcSignOut()">Sign out</button><button class="go" id="continueBtn" onclick="rcContinue()">Continue to app</button></div>
+</div>
+</div></div>
+<div id="signOutBar"><button onclick="rcSignOut()">Sign out</button></div>
+<div id="offlineBar">You're offline — changes won't save until you reconnect.</div>
+<div id="updateBar"><div class="grow"><b>New RallyCoach version ready.</b><br>Refresh to update.</div><button id="updateBtn">Refresh</button><button id="updateLater">Later</button></div>
+<div id="queueBar"><div class="grow" id="queueText"></div><button id="queueSync">Sync now</button></div>
+<div class="app">
+<header class="top"><div class="topline"><div><div class="brandlock"><div class="brandmark">⌁</div><div><div class="brand">RALLY<span>COACH</span></div><div class="tagline">POWERED BY COURTIQ</div></div></div></div><span class="pill">Instructor workspace</span></div><div class="welcome"><small>YOUR COACHING COMMAND CENTER</small><h1>Make every lesson<br>move the player forward.</h1><p>Player development, lesson history, and coaching insights — all in one place.</p></div></header>
+<main class="content">
+<section id="dashboard" class="view active"><div class="stats"><div class="stat"><small>Active clients</small><strong id="statClients">0</strong></div><div class="stat"><small>Lessons delivered</small><strong id="statLessons">0</strong></div><div class="stat"><small>Group sessions</small><strong id="statGroups">0</strong></div><div class="stat"><small>Need a check-in</small><strong id="statCheck">0</strong></div></div>
+<div class="sectionhead"><h2>Player progress</h2><button class="btn small" onclick="openAddClient()">＋ Add player</button></div><div class="card"><div id="dashClients"></div></div>
+<div class="sectionhead"><h2>Quick actions</h2></div><div class="actions"><button class="btn lime" onclick="openLesson()">＋ Record a lesson</button><button class="btn secondary" onclick="showView('clients')">View all players</button></div>
+<p class="hint">Your workspace: players and lessons load from your Supabase coach account, and changes save to the database.</p></section>
+<section id="clients" class="view"><div class="sectionhead"><h2>Your players</h2><button class="btn small" onclick="openAddClient()">＋ Add player</button></div><input id="search" class="search" placeholder="Search players…" oninput="renderClients()"><div class="card" style="margin-top:12px" id="allClients"></div><div id="archivedWrap" style="display:none"><div class="sectionhead"><h2>Archived players</h2></div><div class="card" id="archivedClients"></div></div></section>
+<section id="groups" class="view"><div class="sectionhead"><h2>Group coaching</h2><button class="btn small" onclick="openLesson('','Group')">＋ Record group session</button></div><div class="card"><p class="subtle">Group sessions are recorded once and credited to every player marked present.</p><div id="groupSummary"></div></div></section>
+<section id="evaluations" class="view"><div class="sectionhead"><h2>Player evaluations</h2><span class="subtle">15 coaching skills</span></div><div class="card"><p style="margin-top:0">Choose a player to complete or update their assessment.</p><div class="field"><label>Player</label><select id="evalClient" onchange="renderEvaluation()"></select></div><div id="evalForm"></div></div></section>
+<section id="reports" class="view"><div class="sectionhead"><h2>Business summary</h2></div><div class="card"><div class="field"><label>Period</label><select id="reportRange" onchange="renderBusinessReport()"><option value="month">This month</option><option value="30">Last 30 days</option><option value="all">All time</option></select></div><div id="businessReport"></div></div><div class="sectionhead"><h2>Progress reports</h2></div><div class="card"><div class="field"><label>Choose player</label><select id="reportClient" onchange="renderReport()"></select></div><div id="reportBody"></div></div><div class="sectionhead"><h2>Backup</h2></div><div class="card"><p class="subtle" style="margin-top:0">Download a full copy of your RallyCoach data (players, lessons, packages, payments, evaluations, notes) as a file you can keep somewhere safe. Do this regularly — it is your backup.</p><button class="btn" style="width:100%" onclick="exportBackup()">Export all data</button></div></section>
+<section id="profile" class="view"><button class="back" onclick="showView('clients')">← All players</button><div id="profileBody"></div></section>
+</main></div>
+<nav class="nav"><div class="navinner"><button class="active" data-view="dashboard" onclick="showView('dashboard')"><b>⌂</b>Home</button><button data-view="clients" onclick="showView('clients')"><b>♙</b>Players</button><button onclick="openLesson()"><b>＋</b>Lesson</button><button data-view="groups" onclick="showView('groups')"><b>♧</b>Groups</button><button data-view="evaluations" onclick="showView('evaluations')"><b>◎</b>Evaluate</button><button data-view="reports" onclick="showView('reports')"><b>▥</b>Reports</button></div></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Add player</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const skills=['Forehand','Backhand','Serve','Return of serve','Dinking','Third-shot drop','Third-shot drive','Volleys','Resets','Transition game','Kitchen line play','Court positioning','Shot selection','Strategy & decision-making','Partner communication'];
+let clients=[];let selected=null;let lessonDraft=null;
+function localToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function save(){renderAll()} /* TEST COPY: local-storage writes paused to preserve the live backup */function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}function avg(c){let v=Object.values(c.ratings||{}).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='evaluations')fillSelect('evalClient');if(v==='groups')renderGroups();if(v==='reports'){fillSelect('reportClient');renderReport()}}
+function fillSelect(id){let el=document.getElementById(id),old=el.value;el.innerHTML=clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');if(clients.some(c=>c.id===old))el.value=old}
+function clientRow(c){let a=avg(c),state=a>=3.5?'Strong progress':a>=2.5?'Developing':'Needs focus';return `<div class="client" onclick="openProfile('${c.id}')"><div class="avatar">${initials(c.name)}</div><div class="grow"><strong>${esc(c.name)}</strong><small>Level ${esc(c.level)}${c.duprD!=null?` · DUPR ${duprText(c.duprD)}`:''} · ${c.lessons} lessons · Avg ${a.toFixed(1)}/5</small><div class="bar"><i style="width:${a/5*100}%"></i></div></div><span class="badge ${a<2.5?'watch':''}">${state}</span></div>`}
+function renderAll(){document.getElementById('statClients').textContent=clients.length;const _ls=new Set(),_gs=new Set();clients.forEach(c=>(c.notes||[]).forEach(n=>{if((n.kind==='Private'||n.kind==='Group')&&n.status!=='cancelled'&&n.status!=='deleted'){_ls.add(n.lid||[n.date,n.kind,n.title].join('|'))}if(n.kind==='Group'&&n.status!=='cancelled'&&n.status!=='deleted')_gs.add(n.lid||[n.date,n.group||n.title].join('|'))}));document.getElementById('statLessons').textContent=_ls.size;document.getElementById('statGroups').textContent=_gs.size;document.getElementById('statCheck').textContent=clients.filter(c=>avg(c)<2.5).length;document.getElementById('dashClients').innerHTML=clients.length?clients.slice(0,5).map(clientRow).join(''):'<div class="empty">No players yet. Add your first player.</div>';renderClients();renderArchived();fillSelect('evalClient');fillSelect('reportClient');renderEvaluation();renderReport();renderGroups()}
+function renderClients(){let q=(document.getElementById('search')?.value||'').toLowerCase();let list=clients.filter(c=>c.name.toLowerCase().includes(q));document.getElementById('allClients').innerHTML=list.length?list.map(clientRow).join(''):'<div class="empty">No matching players.</div>'}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('open');if(typeof renderQueueBar==='function')renderQueueBar()}function closeModal(){document.getElementById('modal').classList.remove('open');if(typeof renderQueueBar==='function')renderQueueBar()}function toast(t){if(/failed to fetch/i.test(String(t))){t="You're offline — reconnect and try again";if(typeof setOffline==='function')setOffline(true)}let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3200)}
+const QUEUE_KEY='rallycoach_queue_v1';let syncingQueue=false;
+function rcUuid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{let r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16)})}
+function loadQueue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch(e){return[]}}
+function saveQueue(q){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(q))}catch(e){}renderQueueBar()}
+function renderQueueBar(){let bar=document.getElementById('queueBar');if(!bar)return;let n=loadQueue().length;let modalOpen=document.getElementById('modal')?.classList.contains('open');bar.style.display=n&&!modalOpen?'flex':'none';let t=document.getElementById('queueText');if(t)t.innerHTML=`<b>${n} change${n===1?'':'s'} waiting to sync</b> — uploads automatically when you're back online.`}
+function isNetworkError(e){return /failed to fetch|network|load failed/i.test(String((e&&e.message)||e||''))}
+function knownOffline(){return typeof wasOffline!=='undefined'&&wasOffline}
+async function executeJob(job){
+  try{
+    if(job.type==='insert'){let r=await sb.from(job.payload.table).insert(job.payload.row);if(r.error&&r.error.code==='23505'&&job.payload.row.id){let ex=await sb.from(job.payload.table).select('id').eq('id',job.payload.row.id);if(ex.data&&ex.data.length)return null}return r.error||null}
+    if(job.type==='update'){let r=await sb.from(job.payload.table).update(job.payload.row).eq('id',job.payload.id);return r.error||null}
+    if(job.type==='rpc'){let r=await sb.rpc(job.payload.name,job.payload.params);return r.error||null}
+    if(job.type==='evaluation'){
+      const rows=job.payload.rows;
+      const ex=await sb.from('evaluations').select('id,skill_name').eq('player_id',job.payload.playerId).eq('evaluation_date',job.payload.date);
+      if(ex.error)return ex.error;
+      const exBy={};(ex.data||[]).forEach(r=>{exBy[r.skill_name]=r.id});
+      const ins=[];
+      for(const row of rows){const eid=exBy[row.skill_name];if(eid){const u=await sb.from('evaluations').update({score:row.score,comments:row.comments}).eq('id',eid);if(u.error)return u.error}else ins.push(row)}
+      if(ins.length){let r=await sb.from('evaluations').insert(ins);if(r.error)return r.error}
+      return null;
+    }
+    return {message:'Unknown queued change: '+job.type};
+  }catch(e){return e}
+}
+function enqueueJob(job){let q=loadQueue();q.push(job);saveQueue(q);toast('Saved offline — will sync when you reconnect')}
+async function runOrQueue(job){
+  if(knownOffline()){enqueueJob(job);return 'queued'}
+  let err=await executeJob(job);
+  if(!err)return 'done';
+  if(isNetworkError(err)){if(typeof setOffline==='function')setOffline(true);enqueueJob(job);return 'queued'}
+  toast('Save failed: '+((err&&err.message)||err));return 'error';
+}
+async function processQueue(){
+  if(syncingQueue||!window.RC||!RC.ready)return;
+  let q=loadQueue();if(!q.length){renderQueueBar();return}
+  syncingQueue=true;let synced=0;
+  while(q.length){
+    let err=await executeJob(q[0]);
+    if(err){
+      if(isNetworkError(err)){if(typeof setOffline==='function')setOffline(true)}
+      else toast('Sync failed: '+((err&&err.message)||err));
+      break;
+    }
+    q.shift();synced++;saveQueue(q);
+  }
+  syncingQueue=false;renderQueueBar();
+  if(synced){
+    await RC.loadAll();
+    toast(synced===1?'Offline change synced':synced+' offline changes synced');
+    if(selected&&document.getElementById('profile').classList.contains('active'))openProfile(selected);
+  }
+}
+function openAddClient(){openModal('Add a player',`<div class="field"><label>Player name</label><input id="newName" placeholder="Full name"></div><div class="two"><div class="field"><label>Current level</label><select id="newLevel">${['Beginner','2.0','2.5','3.0','3.5','4.0','4.5','5.0+'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label>Lesson type</label><select id="newType"><option>Private</option><option>Group</option></select></div></div><div class="two"><div class="field"><label>Doubles DUPR (optional)</label><input id="newDuprD" type="number" min="0" max="8.5" step="0.001" placeholder="e.g. 4.823"></div><div class="field"><label>Singles DUPR (optional)</label><input id="newDuprS" type="number" min="0" max="8.5" step="0.001" placeholder="e.g. 4.512"></div></div><div class="field"><label>Player goals</label><textarea id="newGoal" placeholder="What do they want to improve?"></textarea></div><button class="btn" style="width:100%" onclick="addClient()">Save player</button>`)}
+async function addClient(){let n=document.getElementById('newName').value.trim();if(!n){toast('Please enter a player name');return}if(!window.RC||!RC.ready){toast('Not connected yet');return}let parts=n.split(/\s+/),row={organization_id:RC.org,first_name:parts[0],last_name:parts.slice(1).join(' '),current_level:document.getElementById('newLevel').value,development_goals:document.getElementById('newGoal').value};let dd=parseDupr(document.getElementById('newDuprD').value,'Doubles');if(!dd.ok)return;let ds=parseDupr(document.getElementById('newDuprS').value,'Singles');if(!ds.ok)return;row.doubles_dupr=dd.value;row.singles_dupr=ds.value;if(dd.value!=null||ds.value!=null)row.rating_updated_at=localToday();row.id=rcUuid();let res=await runOrQueue({type:'insert',label:'Player',payload:{table:'players',row}});if(res==='error')return;closeModal();showView('clients');if(res==='done'){await RC.loadAll();toast('Player added')}}
+function duprText(v){return v==null||v===''?'—':(+v).toFixed(3)}
+function parseDupr(raw,label){if(raw===''||raw==null)return{ok:true,value:null};let v=+raw;if(!(v>0&&v<=8.5)){toast(label+' DUPR must be between 0 and 8.5');return{ok:false}}return{ok:true,value:Math.round(v*1000)/1000}}
+function duprSection(c){return `<div class="sectionhead"><h2>DUPR</h2><button class="btn small" onclick="openDupr('${c.id}')">Edit DUPR</button></div><div class="card"><div class="profilegrid" style="margin:0"><div class="mini"><small>Doubles DUPR</small><strong>${duprText(c.duprD)}</strong></div><div class="mini"><small>Singles DUPR</small><strong>${duprText(c.duprS)}</strong></div></div>${c.duprDate?`<p class="subtle" style="margin:10px 0 0">Updated ${esc(c.duprDate)}</p>`:''}</div>`}
+function openDupr(playerId){let c=clients.find(x=>x.id===playerId);if(!c)return;openModal('Edit DUPR',`<p class="subtle" style="margin-top:0">${esc(c.name)} — leave a rating blank to clear it.</p><div class="two"><div class="field"><label>Doubles DUPR</label><input id="duprD" type="number" min="0" max="8.5" step="0.001" value="${c.duprD!=null?c.duprD:''}" placeholder="e.g. 4.823"></div><div class="field"><label>Singles DUPR</label><input id="duprS" type="number" min="0" max="8.5" step="0.001" value="${c.duprS!=null?c.duprS:''}" placeholder="e.g. 4.512"></div></div><div class="field"><label>Rating updated</label><input id="duprDate" type="date" value="${esc(c.duprDate||localToday())}"></div><button class="btn" style="width:100%" onclick="saveDupr('${c.id}')">Save DUPR</button>`)}
+async function saveDupr(playerId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let d=parseDupr(document.getElementById('duprD').value,'Doubles');if(!d.ok)return;let sg=parseDupr(document.getElementById('duprS').value,'Singles');if(!sg.ok)return;let date=document.getElementById('duprDate').value||localToday();let row={doubles_dupr:d.value,singles_dupr:sg.value,rating_updated_at:(d.value!=null||sg.value!=null)?date:null};let res=await runOrQueue({type:'update',label:'DUPR',payload:{table:'players',id:playerId,row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('DUPR saved')}openProfile(playerId)}
+let pendingConfirm=null;
+function openConfirm(title,body,btnLabel,fn){pendingConfirm=fn;openModal(title,`<p style="margin-top:0">${body}</p><div class="actions"><button class="btn" style="background:var(--red)" onclick="runConfirm()">${btnLabel}</button><button class="btn secondary" onclick="closeModal()">Cancel</button></div>`)}
+async function runConfirm(){let fn=pendingConfirm;pendingConfirm=null;closeModal();if(fn)await fn()}
+function openEditPlayer(playerId){let c=clients.find(x=>x.id===playerId);if(!c)return;openModal('Edit player',`<div class="field"><label>Player name</label><input id="editName" value="${esc(c.name)}"></div><div class="two"><div class="field"><label>Current level</label><select id="editLevel">${['Beginner','2.0','2.5','3.0','3.5','4.0','4.5','5.0+'].map(x=>`<option ${x===c.level?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label>Phone</label><input id="editPhone" type="tel" value="${esc(c.phone||'')}"></div></div><div class="field"><label>Email</label><input id="editEmail" type="email" value="${esc(c.email||'')}"></div><div class="field"><label>Player goals</label><textarea id="editGoal">${esc(c.goal||'')}</textarea></div><button class="btn" style="width:100%" onclick="saveEditPlayer('${c.id}')">Save changes</button><div class="actions"><button class="btn secondary small" onclick="confirmArchivePlayer('${c.id}')">Archive player</button></div>`)}
+async function saveEditPlayer(playerId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let n=document.getElementById('editName').value.trim();if(!n){toast('Please enter a player name');return}let parts=n.split(/\s+/);let row={first_name:parts[0],last_name:parts.slice(1).join(' '),current_level:document.getElementById('editLevel').value,phone:document.getElementById('editPhone').value.trim()||null,email:document.getElementById('editEmail').value.trim()||null,development_goals:document.getElementById('editGoal').value};let res=await runOrQueue({type:'update',label:'Player',payload:{table:'players',id:playerId,row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('Player updated')}openProfile(playerId)}
+function confirmArchivePlayer(playerId){let c=clients.find(x=>x.id===playerId);if(!c)return;openConfirm('Archive player?',`${esc(c.name)} will be removed from your player list. Their lessons, packages and evaluations are kept, and you can restore them from the Players tab.`,'Archive player',async()=>{let res=await runOrQueue({type:'update',label:'Archive player',payload:{table:'players',id:playerId,row:{status:'archived'}}});if(res==='error')return;if(res==='done'){await RC.loadAll();toast('Player archived')}showView('clients')})}
+async function restorePlayer(playerId){let res=await runOrQueue({type:'update',label:'Restore player',payload:{table:'players',id:playerId,row:{status:'active'}}});if(res==='error')return;if(res==='done'){await RC.loadAll();toast('Player restored')}}
+function renderArchived(){let wrap=document.getElementById('archivedWrap'),box=document.getElementById('archivedClients');if(!wrap||!box)return;let list=(window.RC&&RC.archived)||[];wrap.style.display=list.length?'block':'none';box.innerHTML=list.map(c=>`<div class="client"><div class="avatar">${initials(c.name)}</div><div class="grow"><strong>${esc(c.name)}</strong><small>Archived</small></div><button class="btn secondary small" onclick="restorePlayer('${c.id}')">Restore</button></div>`).join('')}
+function openEditLesson(playerId,lessonId){let c=clients.find(x=>x.id===playerId);if(!c)return;let n=(c.notes||[]).find(x=>x.lid===lessonId);if(!n)return;openModal('Edit lesson',`<p class="subtle" style="margin-top:0">${esc(c.name)} · ${esc(n.kind)}${n.kind==='Group'?'<br><b>Group session:</b> edits apply to the whole session.':''}</p><div class="field"><label>What did you work on?</label><input id="editLessonTitle" value="${esc(n.title||'')}"></div><div class="two"><div class="field"><label>Date</label><input id="editLessonDate" type="date" value="${esc(n.date)}"></div>${n.kind==='Group'?`<div class="field"><label>Group / session name</label><input id="editLessonGroup" value="${esc(n.group||'')}"></div>`:''}</div><div class="field"><label>Lesson notes</label><textarea id="editLessonNotes">${esc(n.notes||'')}</textarea></div><button class="btn" style="width:100%" onclick="saveEditLesson('${playerId}','${lessonId}')">Save changes</button>`)}
+async function saveEditLesson(playerId,lessonId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let row={title:document.getElementById('editLessonTitle').value||'Coaching session',lesson_date:document.getElementById('editLessonDate').value,notes:document.getElementById('editLessonNotes').value};let g=document.getElementById('editLessonGroup');if(g)row.group_name=g.value.trim()||null;let res=await runOrQueue({type:'update',label:'Lesson',payload:{table:'lessons',id:lessonId,row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('Lesson updated')}openProfile(playerId)}
+function confirmDeleteLesson(playerId,lessonId){let c=clients.find(x=>x.id===playerId);if(!c)return;let n=(c.notes||[]).find(x=>x.lid===lessonId);if(!n)return;openConfirm('Delete lesson?',`Delete <b>${esc(n.title||'Coaching session')}</b> (${esc(n.date)})${n.kind==='Group'?' for the whole group':''}? Any package credit it deducted will be given back.`,'Delete lesson',async()=>{let params={p_lesson_id:lessonId,p_status:'deleted',p_cancellation_time:null,p_cancellation_timing:null};let res=await runOrQueue({type:'rpc',label:'Delete lesson',payload:{name:'apply_lesson_status',params}});if(res==='error')return;if(res==='done'){await RC.loadAll();toast('Lesson deleted')}openProfile(playerId)})}
+async function exportBackup(){if(!window.RC||!RC.ready){toast('Not connected yet');return}if(!navigator.onLine){toast('You are offline — reconnect to export');return}try{let tables=['players','lessons','lesson_attendance','lesson_packages','package_transactions','evaluations','coaching_notes'];let out={app:'RallyCoach',exported_at:new Date().toISOString(),organization_id:RC.org};for(let t of tables){let {data,error}=await sb.from(t).select('*');if(error)throw error;out[t]=data||[]}let blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rallycoach-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup downloaded')}catch(e){toast('Export failed: '+((e&&e.message)||e))}}
+function openProfile(id){selected=id;let c=clients.find(x=>x.id===id);showView('profile');document.getElementById('profileBody').innerHTML=`<div class="card"><div class="profilehead"><div class="avatar">${initials(c.name)}</div><div class="grow"><h2 style="margin:0">${esc(c.name)}</h2><small class="subtle">Level ${esc(c.level)}</small></div><button class="btn small" onclick="openLesson('${c.id}')">＋ Lesson</button></div><div class="profilegrid"><div class="mini"><small>Total lessons</small><strong>${c.lessons}</strong></div><div class="mini"><small>Skill average</small><strong>${avg(c).toFixed(1)}/5</strong></div>${c.packageBalance!=null?`<div class="mini"><small>Lessons remaining</small><strong>${c.packageBalance} of ${c.packageTotal}</strong></div>`:''}</div><p><b>Goal:</b> ${esc(c.goal||'Not set')}</p>${c.phone||c.email?`<p class="subtle">${esc([c.phone,c.email].filter(Boolean).join(' · '))}</p>`:''}<div class="actions"><button class="btn secondary small" onclick="showView('evaluations');document.getElementById('evalClient').value='${c.id}';renderEvaluation()">Update evaluation</button><button class="btn secondary small" onclick="openLesson('${c.id}')">Record lesson</button><button class="btn secondary small" onclick="openEditPlayer('${c.id}')">Edit player</button></div></div>${pkgSection(c)}${duprSection(c)}<div class="sectionhead"><h2>Skill snapshot</h2></div><div class="card">${skills.map(s=>`<div class="skillrow"><span>${s}</span><b>${c.ratings[s]||'—'} / 5</b></div>`).join('')}</div><div class="sectionhead"><h2>Lesson history</h2></div><div class="card">${(c.notes||[]).length?[...c.notes].reverse().map(n=>`<div class="lesson"><strong>${esc(n.title||'Coaching session')}</strong><small>${esc(n.date)} · ${esc(n.kind)}${n.status?` · ${esc(statusLabel(n))}`:''}</small><p style="margin:6px 0">${esc(n.notes)}</p>${n.next?`<small>Next focus: ${esc(n.next)}</small>`:''}${n.lid?`<div class="actions"><button class="btn secondary small" onclick="openLessonStatus('${c.id}','${n.lid}')">Change status</button><button class="btn secondary small" onclick="openEditLesson('${c.id}','${n.lid}')">Edit</button><button class="btn secondary small" onclick="confirmDeleteLesson('${c.id}','${n.lid}')">Delete</button></div>`:''}</div>`).join(''):'<div class="empty">No lesson notes yet.</div>'}</div>`}
+function money(n){return '$'+(+n||0).toFixed(2)}
+function pkgSection(c){let list=c.packages||[];let rows=list.map(k=>{let rem=k.purchased-k.used,owing=k.price!=null?Math.max(0,k.price-k.paid):null;return `<div style="padding:13px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong>${esc(k.name)}</strong><span class="badge ${k.status!=='active'?'watch':''}">${esc(k.status)}</span></div><small class="subtle">${k.used} of ${k.purchased} lessons used · ${rem} remaining${k.date?` · Purchased ${esc(k.date)}`:''}</small>${k.price!=null?`<p style="margin:6px 0 0"><small>Price ${money(k.price)} · Paid ${money(k.paid)} · <b>Owing ${money(owing)}</b>${k.method?` · ${esc(k.method)}`:''}</small></p>`:`<p style="margin:6px 0 0"><small class="subtle">No price set${k.paid?` · Paid ${money(k.paid)}`:''}${k.method?` · ${esc(k.method)}`:''}</small></p>`}<div style="margin-top:8px">${k.tx.length?k.tx.map(t=>`<div><small>${esc(t.date)} · ${t.amount>0?'+':''}${t.amount} credit${t.reason?` · ${esc(t.reason)}`:''}</small></div>`).join(''):'<small class="subtle">No transactions yet.</small>'}</div><div class="actions"><button class="btn secondary small" onclick="openPayment('${c.id}','${k.id}')">Record payment</button><button class="btn secondary small" onclick="openEditPackage('${c.id}','${k.id}')">Edit</button></div></div>`}).join('');return `<div class="sectionhead"><h2>Packages</h2><button class="btn small" onclick="openAddPackage('${c.id}')">＋ Add package</button></div><div class="card">${list.length?rows:'<div class="empty">No packages yet for this player.</div>'}</div>`}
+function findPkg(playerId,pkgId){let c=clients.find(x=>x.id===playerId);if(!c)return{};return{c,k:(c.packages||[]).find(x=>x.id===pkgId)}}
+function methodOptions(sel){return ['','Cash','E-transfer','Card','Other'].map(m=>`<option value="${m}" ${m===sel?'selected':''}>${m||'—'}</option>`).join('')}
+function openAddPackage(playerId){let c=clients.find(x=>x.id===playerId);if(!c)return;openModal('Add package',`<p class="subtle" style="margin-top:0">New lesson package for ${esc(c.name)}.</p><div class="field"><label>Package name</label><input id="pkgName" placeholder="e.g. 10-lesson package"></div><div class="two"><div class="field"><label>Lessons purchased</label><input id="pkgLessons" type="number" min="1" step="1" placeholder="10"></div><div class="field"><label>Purchase date</label><input id="pkgDate" type="date" value="${localToday()}"></div></div><div class="two"><div class="field"><label>Price (optional)</label><input id="pkgPrice" type="number" min="0" step="0.01" placeholder="0.00"></div><div class="field"><label>Amount paid</label><input id="pkgPaid" type="number" min="0" step="0.01" value="0"></div></div><div class="field"><label>Payment method</label><select id="pkgMethod">${methodOptions('')}</select></div><button class="btn" style="width:100%" onclick="savePackage('${c.id}')">Save package</button>`)}
+async function savePackage(playerId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let name=document.getElementById('pkgName').value.trim(),lessons=parseInt(document.getElementById('pkgLessons').value,10),date=document.getElementById('pkgDate').value||localToday(),priceRaw=document.getElementById('pkgPrice').value,paidRaw=document.getElementById('pkgPaid').value,method=document.getElementById('pkgMethod').value;if(!name){toast('Please enter a package name');return}if(!lessons||lessons<1){toast('Lessons purchased must be at least 1');return}let price=priceRaw===''?null:+priceRaw;if(price!=null&&(!(price>=0))){toast('Price cannot be negative');return}let paid=paidRaw===''?0:+paidRaw;if(!(paid>=0)){toast('Amount paid cannot be negative');return}let row={organization_id:RC.org,player_id:playerId,package_name:name,lessons_purchased:lessons,lessons_used:0,purchase_date:date,status:'active',price:price,amount_paid:paid,payment_method:method||null};row.id=rcUuid();let res=await runOrQueue({type:'insert',label:'Package',payload:{table:'lesson_packages',row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('Package added')}openProfile(playerId)}
+function openEditPackage(playerId,pkgId){let {c,k}=findPkg(playerId,pkgId);if(!c||!k)return;openModal('Edit package',`<p class="subtle" style="margin-top:0">${esc(c.name)} — lessons used (${k.used}) is updated by recorded lessons, and payments are recorded with Record payment.</p><div class="field"><label>Package name</label><input id="pkgName" value="${esc(k.name)}"></div><div class="two"><div class="field"><label>Lessons purchased</label><input id="pkgLessons" type="number" min="1" step="1" value="${k.purchased}"></div><div class="field"><label>Purchase date</label><input id="pkgDate" type="date" value="${esc(k.date)}"></div></div><div class="two"><div class="field"><label>Status</label><select id="pkgStatus">${['active','completed','cancelled'].map(s=>`<option value="${s}" ${s===k.status?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label>Price (optional)</label><input id="pkgPrice" type="number" min="0" step="0.01" value="${k.price!=null?k.price:''}" placeholder="0.00"></div></div><div class="field"><label>Payment method</label><select id="pkgMethod">${methodOptions(k.method||'')}</select></div><button class="btn" style="width:100%" onclick="saveEditPackage('${c.id}','${k.id}')">Save changes</button>`)}
+async function saveEditPackage(playerId,pkgId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let name=document.getElementById('pkgName').value.trim(),lessons=parseInt(document.getElementById('pkgLessons').value,10),date=document.getElementById('pkgDate').value||localToday(),status=document.getElementById('pkgStatus').value,priceRaw=document.getElementById('pkgPrice').value,method=document.getElementById('pkgMethod').value;if(!name){toast('Please enter a package name');return}if(!lessons||lessons<1){toast('Lessons purchased must be at least 1');return}let price=priceRaw===''?null:+priceRaw;if(price!=null&&(!(price>=0))){toast('Price cannot be negative');return}let row={package_name:name,lessons_purchased:lessons,purchase_date:date,status:status,price:price,payment_method:method||null};let res=await runOrQueue({type:'update',label:'Package',payload:{table:'lesson_packages',id:pkgId,row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('Package updated')}openProfile(playerId)}
+function openPayment(playerId,pkgId){let {c,k}=findPkg(playerId,pkgId);if(!c||!k)return;openModal('Record payment',`<p class="subtle" style="margin-top:0">${esc(k.name)} — ${esc(c.name)}${k.price!=null?`<br>Price ${money(k.price)} · Paid so far ${money(k.paid)} · Owing ${money(Math.max(0,k.price-k.paid))}`:`<br>Paid so far ${money(k.paid)}`}</p><div class="field"><label>Payment amount</label><input id="payAmount" type="number" min="0" step="0.01" placeholder="0.00"></div><div class="field"><label>Payment method</label><select id="payMethod">${methodOptions(k.method||'')}</select></div><button class="btn" style="width:100%" onclick="savePayment('${c.id}','${k.id}')">Save payment</button>`)}
+async function savePayment(playerId,pkgId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let {k}=findPkg(playerId,pkgId);if(!k){toast('Package not found');return}let amount=+document.getElementById('payAmount').value;if(!(amount>0)){toast('Enter a payment amount above 0');return}let method=document.getElementById('payMethod').value;let row={amount_paid:Math.round(((+k.paid||0)+amount)*100)/100,payment_method:method||k.method||null};let res=await runOrQueue({type:'update',label:'Payment',payload:{table:'lesson_packages',id:pkgId,row}});if(res==='error')return;closeModal();if(res==='done'){await RC.loadAll();toast('Payment recorded')}openProfile(playerId)}
+function renderEvaluation(){let id=document.getElementById('evalClient').value,c=clients.find(x=>x.id===id),box=document.getElementById('evalForm');if(!c){box.innerHTML='<div class="empty">Add a player to begin.</div>';return}box.innerHTML=`<p class="hint">Rate each skill from 1 (early development) to 5 (strong and consistent). Leave a skill unrated if you have not assessed it yet.</p>${skills.map(s=>`<div class="skillrow"><span>${s}</span><select data-skill="${s}"><option value="0">—</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${(c.ratings[s]||0)===n?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}<div class="field"><label>Evaluation observations</label><textarea id="evalNotes" placeholder="Strengths, focus areas, observations…"></textarea></div><button class="btn" style="width:100%" onclick="saveEvaluation('${c.id}')">Save evaluation</button>`}
+async function saveEvaluation(id){if(!window.RC||!RC.ready){toast('Not connected yet');return}let today=localToday(),comments=document.getElementById('evalNotes').value.trim(),rows=[];document.querySelectorAll('[data-skill]').forEach(e=>{let v=+e.value;if(v)rows.push({organization_id:RC.org,player_id:id,coach_user_id:RC.user.id,evaluation_date:today,skill_name:e.dataset.skill,score:v,comments:comments||null})});if(!rows.length){toast('Set at least one skill rating');return}let res=await runOrQueue({type:'evaluation',label:'Evaluation',payload:{playerId:id,date:today,rows}});if(res==='error')return;if(res==='done'){await RC.loadAll();toast('Evaluation saved');if(selected===id)openProfile(id)}}
+function statusLabel(n){if(n.status==='cancelled')return n.timing==='within_24h'?'Cancelled within 24 hours · 1 credit':n.timing==='more_than_24h'?'Cancelled more than 24 hours ahead · no credit':(n.charged?'Cancelled · 1 credit':'Cancelled · no credit');if(n.status==='incomplete')return 'Incomplete · 1 credit';return 'Completed'}
+function lessonStatusOptions(sel){return [['completed','Completed — deduct 1 credit'],['incomplete','Incomplete — deduct 1 credit'],['cancelled_within','Cancelled within 24 hours — deduct 1 credit'],['cancelled_more','Cancelled more than 24 hours ahead — no credit']].map(([v,t])=>`<option value="${v}" ${v===sel?'selected':''}>${t}</option>`).join('')}
+function parseLessonStatus(v){if(v==='cancelled_within')return{status:'cancelled',timing:'within_24h',charge:true};if(v==='cancelled_more')return{status:'cancelled',timing:'more_than_24h',charge:false};return{status:v,timing:null,charge:true}}
+function openLesson(id='',kind='Private'){if(!clients.length){toast('Add a player first');openAddClient();return}let opts=clients.map(c=>`<label class="client" style="cursor:pointer"><input type="checkbox" class="attendee" value="${c.id}" ${id===c.id?'checked':''} style="width:20px;height:20px"/><span class="grow"><strong>${esc(c.name)}</strong><small>Level ${esc(c.level)}</small></span></label>`).join('');openModal('Record a lesson',`<div class="field"><label>Lesson format</label><select id="lessonKind" onchange="toggleAttendees()"><option ${kind==='Private'?'selected':''}>Private</option><option ${kind==='Group'?'selected':''}>Group</option></select></div><div class="field" id="groupNameWrap" style="display:${kind==='Group'?'block':'none'}"><label>Group / session name</label><input id="lessonGroup" placeholder="e.g. Wednesday Intermediate"></div><div class="field"><label>Date</label><input id="lessonDate" type="date" value="${localToday()}"></div><div class="field"><label>Lesson status</label><select id="lessonStatus">${lessonStatusOptions('completed')}</select><div class="hint">Cancellation rule: within 24 hours deducts 1 package credit; more than 24 hours ahead deducts none.</div></div><div class="field"><label>${kind==='Group'?'Players present':'Player'}</label><div id="attendeeList">${opts}</div><div class="hint">For a private lesson, select one player. For a group session, select everyone who attended.</div></div><div class="field"><label>What did you work on?</label><input id="lessonTitle" placeholder="e.g. Dinking and resets"></div><div class="field"><label>Lesson notes</label><textarea id="lessonNotes" placeholder="What went well? What needs work?"></textarea><button class="btn secondary small" onclick="dictate('lessonNotes')">🎙 Dictate notes</button><div class="hint">Voice input depends on browser support and microphone permission.</div></div><div class="field"><label>Focus for next lesson</label><textarea id="lessonNext" placeholder="What should you work on next time?"></textarea></div><button class="btn" style="width:100%" onclick="saveLesson()">Save lesson</button>`)}
+function toggleAttendees(){let kind=document.getElementById('lessonKind').value;document.getElementById('groupNameWrap').style.display=kind==='Group'?'block':'none';document.querySelector('#attendeeList').previousElementSibling.textContent=kind==='Group'?'Players present':'Player'}
+async function saveLesson(){if(!window.RC||!RC.ready){toast('Not connected yet');return}let kind=document.getElementById('lessonKind').value,ids=[...document.querySelectorAll('.attendee:checked')].map(x=>x.value);if(kind==='Private'&&ids.length>1)ids=ids.slice(0,1);if(!ids.length){toast('Select at least one player');return}let date=document.getElementById('lessonDate').value,parsed=parseLessonStatus(document.getElementById('lessonStatus').value),groupName=kind==='Group'?(document.getElementById('lessonGroup')?.value||'').trim():'',title=document.getElementById('lessonTitle').value||(parsed.status==='cancelled'?'Cancelled lesson':'Coaching session'),notes=document.getElementById('lessonNotes').value,next=document.getElementById('lessonNext').value.trim();if(next)notes=(notes?notes+'\n\n':'')+'Next focus: '+next;let params={p_organization_id:RC.org,p_coach_user_id:RC.user.id,p_title:title,p_lesson_type:kind.toLowerCase(),p_lesson_date:date,p_status:parsed.status,p_notes:notes,p_player_ids:ids,p_group_name:groupName||null,p_cancellation_time:parsed.status==='cancelled'?new Date().toISOString():null,p_cancellation_timing:parsed.timing,p_lesson_id:rcUuid()};let res=await runOrQueue({type:'rpc',label:'Lesson',payload:{name:'record_lesson',params}});if(res==='error')return;closeModal();if(res==='queued'){if(kind==='Private')openProfile(ids[0]);else showView('groups');return}await RC.loadAll();toast(parsed.status==='cancelled'?(parsed.charge?'Cancelled lesson saved · 1 credit deducted':'Cancelled lesson saved · no credit deducted'):kind==='Group'?`Group session saved · ${ids.length} players credited`:'Lesson saved · lesson count updated');if(kind==='Private')openProfile(ids[0]);else{showView('groups')}}
+function openLessonStatus(playerId,lessonId){let c=clients.find(x=>x.id===playerId);if(!c)return;let n=(c.notes||[]).find(x=>x.lid===lessonId);if(!n)return;let cur=n.status==='cancelled'?(n.timing==='more_than_24h'?'cancelled_more':'cancelled_within'):n.status;openModal('Change lesson status',`<p class="subtle" style="margin-top:0">${esc(n.title||'Coaching session')} · ${esc(n.date)} · ${esc(c.name)}${n.kind==='Group'?'<br><b>Group session:</b> this changes the status for everyone in the session.':''}</p><div class="field"><label>Lesson status</label><select id="statusChange">${lessonStatusOptions(cur)}</select><div class="hint">Completed, incomplete, and cancelled within 24 hours deduct 1 credit. Cancelled more than 24 hours ahead deducts none, and an earlier deduction is reversed.</div></div><button class="btn" style="width:100%" onclick="saveLessonStatus('${playerId}','${lessonId}')">Save status</button>`)}
+async function saveLessonStatus(playerId,lessonId){if(!window.RC||!RC.ready){toast('Not connected yet');return}let parsed=parseLessonStatus(document.getElementById('statusChange').value);let params={p_lesson_id:lessonId,p_status:parsed.status,p_cancellation_time:parsed.status==='cancelled'?new Date().toISOString():null,p_cancellation_timing:parsed.timing};let res=await runOrQueue({type:'rpc',label:'Lesson status',payload:{name:'apply_lesson_status',params}});if(res==='error')return;closeModal();if(res==='queued'){openProfile(playerId);return}await RC.loadAll();openProfile(playerId);toast(parsed.status==='cancelled'?(parsed.charge?'Status saved · 1 credit deducted':'Status saved · no credit deducted'):'Status saved')}
+function renderGroups(){let box=document.getElementById('groupSummary');if(!box)return;let sessions={};clients.forEach(c=>(c.notes||[]).filter(n=>n.kind==='Group').forEach(n=>{let key=[n.date,n.group||n.title].join('|');sessions[key]??={date:n.date,name:n.group||n.title,title:n.title,players:[]};sessions[key].players.push(c.name)}));let rows=Object.values(sessions).sort((a,b)=>b.date.localeCompare(a.date));box.innerHTML=rows.length?rows.map(g=>`<div class="lesson"><strong>${esc(g.name)}</strong><small>${esc(g.date)} · ${g.players.length} attendees</small><p style="margin:5px 0">${esc(g.title)}</p><small>${g.players.map(esc).join(', ')}</small></div>`).join(''):'<div class="empty">No group sessions yet. Record your first group lesson.</div>'}
+function dictate(id){let el=document.getElementById(id),SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice dictation is not supported in this browser. Use your tablet keyboard microphone.');return}let r=new SR();r.lang='en-CA';r.interimResults=false;r.onresult=e=>{el.value+=(el.value?' ':'')+e.results[0][0].transcript};r.onerror=()=>toast('Could not access speech input. Check microphone permission.');r.start();toast('Listening… speak now')}
+function renderBusinessReport(){
+  const box=document.getElementById('businessReport');if(!box)return;
+  const range=document.getElementById('reportRange')?.value||'month';
+  const today=new Date();const todayStr=localToday();
+  let from='0000-01-01';
+  if(range==='month')from=todayStr.slice(0,8)+'01';
+  else if(range==='30'){const d=new Date(today);d.setDate(d.getDate()-29);from=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  const lessons=new Map();const activePlayers=new Set();
+  clients.forEach(c=>(c.notes||[]).forEach(n=>{
+    if(!n.lid||(n.kind!=='Private'&&n.kind!=='Group'))return;
+    if(n.date<from||n.date>todayStr)return;
+    if(!lessons.has(n.lid))lessons.set(n.lid,n);
+    if(n.status!=='cancelled')activePlayers.add(c.id);
+  }));
+  const list=[...lessons.values()];
+  const delivered=list.filter(n=>n.status!=='cancelled');
+  const priv=delivered.filter(n=>n.kind==='Private').length;
+  const grp=delivered.filter(n=>n.kind==='Group').length;
+  const incomplete=list.filter(n=>n.status==='incomplete').length;
+  const cancLate=list.filter(n=>n.status==='cancelled'&&n.timing==='within_24h').length;
+  const cancEarly=list.filter(n=>n.status==='cancelled'&&n.timing!=='within_24h').length;
+  let activePkgs=0,creditsLeft=0,owing=0,paidTotal=0;const owingList=[],lowList=[];
+  clients.forEach(c=>{
+    let cOwing=0,cLeft=0,hasActive=false;
+    (c.packages||[]).forEach(k=>{
+      if(k.price!=null){cOwing+=Math.max(0,k.price-k.paid);paidTotal+=k.paid}
+      if(k.status==='active'){activePkgs++;hasActive=true;cLeft+=Math.max(0,k.purchased-k.used)}
+    });
+    creditsLeft+=cLeft;owing+=cOwing;
+    if(cOwing>0)owingList.push({name:c.name,amount:cOwing});
+    if(hasActive&&cLeft<=2)lowList.push({name:c.name,left:cLeft});
+  });
+  const staleCut=new Date(today);staleCut.setDate(staleCut.getDate()-30);
+  const staleStr=staleCut.getFullYear()+'-'+String(staleCut.getMonth()+1).padStart(2,'0')+'-'+String(staleCut.getDate()).padStart(2,'0');
+  const stale=clients.filter(c=>!c.last||c.last<staleStr);
+  const mini=(label,value)=>`<div class="mini"><small>${label}</small><strong>${value}</strong></div>`;
+  box.innerHTML=`<div class="profilegrid">${mini('Lessons delivered',delivered.length)}${mini('Private / Group',priv+' / '+grp)}${mini('Active players',activePlayers.size)}${mini('Incomplete',incomplete)}${mini('Cancelled within 24h',cancLate)}${mini('Cancelled 24h+ ahead',cancEarly)}</div>
+  <h3>Packages (current)</h3><div class="profilegrid">${mini('Active packages',activePkgs)}${mini('Credits remaining',creditsLeft)}${mini('Total owing',money(owing))}${mini('Total paid',money(paidTotal))}</div>
+  ${owingList.length?`<p><b>Owing:</b> ${owingList.map(x=>esc(x.name)+' '+money(x.amount)).join(' · ')}</p>`:''}
+  ${lowList.length?`<p><b>Low on credits:</b> ${lowList.map(x=>esc(x.name)+' ('+x.left+' left)').join(' · ')}</p>`:''}
+  ${stale.length?`<p><b>No lesson in 30+ days:</b> ${stale.map(c=>esc(c.name)).join(' · ')}</p>`:''}`;
+}
+function renderReport(){renderBusinessReport();let id=document.getElementById('reportClient').value,c=clients.find(x=>x.id===id),b=document.getElementById('reportBody');if(!c){b.innerHTML='<div class="empty">Add a player to create reports.</div>';return}b.innerHTML=`<div class="profilehead"><div class="avatar">${initials(c.name)}</div><div><h3 style="margin:0">${esc(c.name)}</h3><small class="subtle">Player development summary</small></div></div><div class="profilegrid"><div class="mini"><small>Lessons completed</small><strong>${c.lessons}</strong></div><div class="mini"><small>Current skill average</small><strong>${avg(c).toFixed(1)}/5</strong></div></div>${(c.duprD!=null||c.duprS!=null)?`<p><b>DUPR:</b> Doubles ${duprText(c.duprD)} · Singles ${duprText(c.duprS)}${c.duprDate?` (updated ${esc(c.duprDate)})`:''}</p>`:''}<h3>Skill ratings</h3>${skills.map(s=>`<div class="skillrow"><span>${s}</span><span>${c.ratings[s]?`${c.ratings[s]} / 5`:'Not assessed'}</span></div>`).join('')}<p><b>Development goal:</b> ${esc(c.goal||'Not set')}</p><button class="btn secondary" onclick="window.print()">Print / save report</button><p class="hint">This is a current snapshot. Historical rating comparisons will be added when we build dated assessment records.</p>`}
+renderAll();
+</script>
+<script>
+const SUPABASE_URL='https://svwixvsafqhcvaoeplkm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_XOjBLg3WrRTCvdlGVYmnow_ScX9o979';
+const EXPECTED_ORG='192b6727-016e-484b-91ae-8dd9b5b338b6';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+window.sb=sb;
+const RC={ready:false,org:null,user:null,F:null,D:null,balance:{}};
+window.RC=RC;
+const RC_TABLES=['organizations','coach_memberships','players','lessons','lesson_attendance','lesson_packages','package_transactions','evaluations','coaching_notes'];
+const EXPECTED_COLS={
+organizations:['id','name','created_at'],
+coach_memberships:['id','organization_id','user_id','role','created_at'],
+players:['id','organization_id','first_name','last_name','phone','email','current_level','doubles_dupr','singles_dupr','rating_updated_at','development_goals','coaching_notes','status','created_at','updated_at'],
+lessons:['id','organization_id','title','lesson_type','lesson_date','duration_minutes','location','coach_user_id','status','cancellation_time','cancellation_timing','notes','group_name','created_at'],
+lesson_attendance:['id','lesson_id','player_id','attendance_status','created_at'],
+lesson_packages:['id','organization_id','player_id','package_name','lessons_purchased','lessons_used','purchase_date','status','created_at','price','amount_paid','payment_method'],
+package_transactions:['id','package_id','lesson_id','player_id','credit_change','reason','created_at'],
+evaluations:['id','organization_id','player_id','coach_user_id','evaluation_date','skill_name','score','comments','created_at'],
+coaching_notes:['id','organization_id','player_id','lesson_id','coach_user_id','note','created_at']};
+const F={
+ players:{org:'organization_id',first:'first_name',last:'last_name',level:'current_level',goal:'development_goals'},
+ lessons:{org:'organization_id',title:'title',date:'lesson_date',kind:'lesson_type',status:'status',notes:'notes',group:'group_name',timing:'cancellation_timing'},
+ att:{lesson:'lesson_id',player:'player_id',status:'attendance_status'},
+ eval:{org:'organization_id',player:'player_id',date:'evaluation_date',skill:'skill_name',score:'score',comments:'comments',created:'created_at'},
+ notes:{org:'organization_id',player:'player_id',body:'note',date:'created_at'},
+ pkg:{org:'organization_id',player:'player_id',name:'package_name',purchased:'lessons_purchased',used:'lessons_used',date:'purchase_date',status:'status',price:'price',paid:'amount_paid',method:'payment_method'},
+ tx:{pkg:'package_id',lesson:'lesson_id',player:'player_id',amount:'credit_change',reason:'reason',date:'created_at'}};
+RC.F=F;
+function authShow(id){document.getElementById('authForm').style.display=id==='form'?'block':'none';document.getElementById('verifyPanel').style.display=id==='verify'?'block':'none'}
+function authError(msg){const e=document.getElementById('authErr');e.textContent=msg;e.style.display='block'}
+async function rcSignIn(){
+  const btn=document.getElementById('authBtn');btn.disabled=true;btn.textContent='Signing in…';
+  const email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPass').value;
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  btn.disabled=false;btn.textContent='Sign in';
+  if(error){authError(error.message);return}
+  rcBoot(data.session);
+}
+async function verifyCols(t){const {error}=await sb.from(t).select(EXPECTED_COLS[t].join(',')).limit(1);return error?(((error.code||'')+' '+error.message).trim()):null}
+RC.loadAll=async function(){
+  const org=RC.org;
+  RC.loadErrors=[];const get=async(t,orgCol)=>{let q=sb.from(t).select('*');if(orgCol)q=q.eq(orgCol,org);const r=await q;if(r.error){console.warn(t+':',r.error.message);RC.loadErrors.push(t+': '+r.error.message)}return r.data||[]};
+  const players=await get('players',F.players.org);
+  const lessons=await get('lessons',F.lessons.org);
+  const att=await get('lesson_attendance',null);
+  const evals=await get('evaluations',F.eval.org);
+  const notes=await get('coaching_notes',F.notes.org);
+  const pkgs=await get('lesson_packages',F.pkg.org);
+  const txs=await get('package_transactions',null);
+  const fmt=d=>d?String(d).slice(0,10):'';
+  evals.sort((a,b)=>String(b[F.eval.date]||'').localeCompare(String(a[F.eval.date]||''))||String(b[F.eval.created]||'').localeCompare(String(a[F.eval.created]||'')));
+  RC.balance={};
+  RC.archived=players.filter(p=>String(p.status||'active').toLowerCase()==='archived').map(p=>({id:p.id,name:((p[F.players.first]||'')+' '+(p[F.players.last]||'')).trim()||'(unnamed player)'}));
+  clients=players.filter(p=>String(p.status||'active').toLowerCase()!=='archived').map(p=>{
+    const pid=p.id;
+    const myAtt=att.filter(a=>a[F.att.player]===pid&&a[F.att.status]==='attended');
+    const myLessons=lessons.filter(l=>myAtt.some(a=>a[F.att.lesson]===l.id));
+    const last=myLessons.map(l=>fmt(l[F.lessons.date])).filter(Boolean).sort().pop()||null;
+    let ratings={};
+    evals.filter(e=>e[F.eval.player]===pid).forEach(e=>{const s=e[F.eval.skill];if(s&&!(s in ratings)&&e[F.eval.score])ratings[s]=e[F.eval.score]});
+    const narr=[];
+    myLessons.filter(l=>String(l[F.lessons.status]||'').toLowerCase()!=='deleted').forEach(l=>narr.push({lid:l.id,date:fmt(l[F.lessons.date]),kind:(()=>{let k=l[F.lessons.kind]||'private';return k.charAt(0).toUpperCase()+k.slice(1)})(),title:l[F.lessons.title]||'Coaching session',notes:l[F.lessons.notes]||'',next:'',group:l[F.lessons.group]||'',status:String(l[F.lessons.status]||'completed').toLowerCase(),timing:l[F.lessons.timing]||'',charged:txs.filter(t=>t.lesson_id===l.id&&t.player_id===pid).reduce((sum,t)=>sum+(+t.credit_change||0),0)<0}));
+    const evalDates=[...new Set(evals.filter(e=>e[F.eval.player]===pid).map(e=>fmt(e[F.eval.date])))];
+    evalDates.forEach(d=>{const c=evals.filter(e=>e[F.eval.player]===pid&&fmt(e[F.eval.date])===d).map(r=>r[F.eval.comments]).find(x=>x);if(c)narr.push({date:d,kind:'Evaluation',title:'Player evaluation',notes:c,next:''})});
+    notes.filter(n=>n[F.notes.player]===pid).forEach(n=>narr.push({date:fmt(n[F.notes.date]),kind:'Note',title:'Coaching note',notes:n[F.notes.body]||'',next:''}));
+    narr.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const myPkgs=pkgs.filter(k=>k[F.pkg.player]===pid);const actPkgs=myPkgs.filter(k=>String(k[F.pkg.status]||'active').toLowerCase()==='active');
+    let bal=null,pkgTotal=null;
+    if(actPkgs.length){pkgTotal=actPkgs.reduce((s2,k)=>s2+(+k[F.pkg.purchased]||0),0);bal=pkgTotal-actPkgs.reduce((s2,k)=>s2+(+k[F.pkg.used]||0),0)}
+    RC.balance[pid]=bal;
+    const pkgList=myPkgs.slice().sort((a,b)=>String(b[F.pkg.date]||b.created_at||'').localeCompare(String(a[F.pkg.date]||a.created_at||''))).map(k=>({id:k.id,name:k[F.pkg.name]||'Lesson package',status:String(k[F.pkg.status]||'active').toLowerCase(),purchased:+k[F.pkg.purchased]||0,used:+k[F.pkg.used]||0,date:fmt(k[F.pkg.date]),price:k[F.pkg.price]!=null&&k[F.pkg.price]!==''?+k[F.pkg.price]:null,paid:+k[F.pkg.paid]||0,method:k[F.pkg.method]||'',tx:txs.filter(t=>t[F.tx.pkg]===k.id).sort((a,b)=>String(a[F.tx.date]||'').localeCompare(String(b[F.tx.date]||''))).map(t=>({date:fmt(t[F.tx.date]),amount:+t[F.tx.amount]||0,reason:t[F.tx.reason]||''}))}));
+    const nm=((p[F.players.first]||'')+' '+(p[F.players.last]||'')).trim();
+    return {id:pid,name:nm||'(unnamed player)',level:p[F.players.level]??'',type:'',lessons:myLessons.filter(l=>!['cancelled','deleted'].includes(String(l[F.lessons.status]||'').toLowerCase())).length,goal:p[F.players.goal]||'',ratings:ratings,notes:narr,last:last,packageBalance:bal,packageTotal:pkgTotal,packages:pkgList,duprD:p.doubles_dupr!=null&&p.doubles_dupr!==''?+p.doubles_dupr:null,duprS:p.singles_dupr!=null&&p.singles_dupr!==''?+p.singles_dupr:null,duprDate:fmt(p.rating_updated_at),phone:p.phone||'',email:p.email||''};
+  });
+  renderAll();
+};
+async function rcBoot(session){
+  authShow('verify');
+  const user=session.user;RC.user=user;
+  document.getElementById('verifyWho').textContent='Signed in as '+user.email+' · user id '+user.id;
+  const rowsEl=document.getElementById('verifyRows');rowsEl.innerHTML='';
+  const mem=await sb.from('coach_memberships').select('*').eq('user_id',user.id);
+  if(mem.error){
+    rowsEl.innerHTML='<tr><td>coach_memberships</td><td class="bad">ERROR '+(mem.error.code||'')+': '+mem.error.message+'</td></tr>';
+    document.getElementById('verifyDetail').innerHTML='<p class="bad">Could not verify membership — the app stays locked.</p>';
+    return;
+  }
+  if(!mem.data.length){
+    rowsEl.innerHTML='<tr><td>coach_memberships</td><td class="bad">No membership record for this account</td></tr>';
+    document.getElementById('verifyDetail').innerHTML='<p class="bad">Access denied — this account has no RallyCoach membership. The app stays locked.</p>';
+    return;
+  }
+  const mrow=mem.data.find(r=>r.organization_id===EXPECTED_ORG);
+  if(!mrow){
+    rowsEl.innerHTML='<tr><td>coach_memberships</td><td class="bad">Membership found, but not for the expected RallyCoach organization</td></tr>';
+    document.getElementById('verifyDetail').innerHTML='<p class="bad">Access denied — this account is not a member of the expected organization. The app stays locked.</p>';
+    document.getElementById('continueBtn').disabled=true;
+    return;
+  }
+  RC.org=mrow.organization_id;
+  let detail='<p><b class="ok">Membership confirmed:</b> organization '+RC.org+' · role '+esc(mrow.role)+'</p>';
+  const D={};
+  for(const t of RC_TABLES){
+    const err=await verifyCols(t);
+    D[t]=!err;
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+t+'</td><td>'+(err?'<span class="bad">ERROR: '+esc(err)+'</span>':'<span class="ok">OK — verified columns:</span><br><small>'+EXPECTED_COLS[t].join(', ')+'</small>')+'</td>';
+    rowsEl.appendChild(tr);
+  }
+  RC.D=D;
+  await RC.loadAll();
+  const loadFailed=(RC.loadErrors||[]).length?RC.loadErrors:null;
+  RC.ready=!RC_TABLES.some(t=>!D[t])&&!loadFailed;
+  detail+='<p>Loaded '+clients.length+' player(s) from Supabase. The three sample players were not imported, and your previous local data was not touched.</p>';
+  detail+='<p>Lesson saves now run through the record_lesson database function: lesson, attendance, credit ledger and lessons used update together or not at all, and a lesson can never be deducted twice. Package balances show as lessons purchased − lessons used.</p>';
+  const failed=RC_TABLES.filter(t=>!D[t]);
+  if(failed.length)detail+='<p class="bad">Schema check failed for: '+failed.join(', ')+' — access is blocked until this is fixed.</p>';
+  if(loadFailed)detail+='<p class="bad">Data load failed — '+esc(loadFailed.join('; '))+' Access is blocked so an empty-looking dashboard is not mistaken for real data.</p>';
+  if(!RC.ready)document.getElementById('continueBtn').disabled=true;
+  document.getElementById('verifyDetail').innerHTML=detail;
+}
+function rcContinue(){if(!window.RC||!RC.ready){return}document.getElementById('authGate').classList.add('hidden');document.body.classList.remove('locked');document.getElementById('signOutBar').style.display='block';if(typeof processQueue==='function')processQueue()}
+async function rcSignOut(){await sb.auth.signOut();location.reload()}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){document.body.classList.add('locked');document.getElementById('authGate').classList.remove('hidden');document.getElementById('signOutBar').style.display='none'}});
+(async()=>{const {data:{session}}=await sb.auth.getSession();if(session)rcBoot(session)})();
+
+</script>
+
+<div id="pwaInstallBar" style="display:none;position:fixed;left:12px;right:12px;bottom:96px;z-index:300;background:#0d332d;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);align-items:center;gap:10px">
+  <div style="flex:1;font-size:13px"><b>RallyCoach app</b><br>Install this test version on your tablet.</div>
+  <button id="pwaInstallBtn" style="background:#d9f36a;color:#153c32;border:0;border-radius:10px;padding:10px 14px;font-weight:800">Install</button>
+  <button id="pwaInstallClose" style="background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:10px 12px">Later</button>
+</div>
+<script>
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;document.getElementById('pwaInstallBar').style.display='flex';});
+document.getElementById('pwaInstallBtn').addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;document.getElementById('pwaInstallBar').style.display='none';});
+document.getElementById('pwaInstallClose').addEventListener('click',()=>{document.getElementById('pwaInstallBar').style.display='none';});
+window.addEventListener('appinstalled',()=>{document.getElementById('pwaInstallBar').style.display='none';});
+let wasOffline=false;
+function setOffline(off){const bar=document.getElementById('offlineBar');if(off){wasOffline=true;bar.style.display='block'}else{bar.style.display='none';if(wasOffline){wasOffline=false;if(typeof toast==='function')toast('Back online')}if(typeof processQueue==='function')processQueue()}}
+function updateOnlineStatus(){if(!navigator.onLine)setOffline(true);else probeConnection()}
+let probing=false;
+async function probeConnection(){
+  if(probing)return;probing=true;
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),4000);
+    const r=await fetch('manifest.webmanifest?rcprobe='+Date.now(),{cache:'no-store',signal:ctrl.signal});
+    clearTimeout(timer);
+    setOffline(!r.ok);
+  }catch(e){setOffline(true)}
+  probing=false;
+}
+window.addEventListener('online',updateOnlineStatus);
+window.addEventListener('offline',updateOnlineStatus);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateOnlineStatus()});
+updateOnlineStatus();
+renderQueueBar();
+document.getElementById('queueSync').addEventListener('click',()=>{updateOnlineStatus();processQueue()});
+setInterval(updateOnlineStatus,15000);
+function showUpdatePrompt(){document.getElementById('updateBar').style.display='flex'}
+document.getElementById('updateBtn').addEventListener('click',()=>location.reload());
+document.getElementById('updateLater').addEventListener('click',()=>{document.getElementById('updateBar').style.display='none'});
+if('serviceWorker' in navigator){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)showUpdatePrompt()});
+  window.addEventListener('load',async()=>{
+    try{
+      const reg=await navigator.serviceWorker.register('sw.js');
+      const check=()=>reg.update().catch(()=>{});
+      reg.addEventListener('updatefound',()=>{
+        const worker=reg.installing;
+        if(!worker)return;
+        worker.addEventListener('statechange',()=>{
+          if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdatePrompt();
+        });
+      });
+      check();
+      window.addEventListener('online',check);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+      setInterval(check,60*60*1000);
+    }catch(err){console.warn('SW registration failed',err)}
+  });
+}
+</script>
+</body></html>
