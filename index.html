@@ -51,6 +51,19 @@ body.locked .app{display:none}
 #queueBar{position:fixed;left:12px;right:12px;bottom:96px;z-index:305;background:#0d303c;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;align-items:center;gap:10px}
 #queueBar .grow{flex:1;font-size:13px}
 #queueSync{background:#d4ec4e;color:#12262e;border:0;border-radius:10px;padding:10px 14px;font-weight:800}
+
+/* --- Whiteboard (v42) --- */
+.wb-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wb-tool{min-height:46px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:14px;color:var(--ink)}
+.wb-tool.active{background:var(--green);color:#fff;border-color:var(--green)}
+.wb-tool.danger{color:#b3402f}
+.wb-tool .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#wbWrap{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px;box-shadow:var(--shadow)}
+#wbWrap:fullscreen{border-radius:0;overflow:auto;padding:14px;max-width:none}
+#wbStage{display:flex;justify-content:center}
+#wbCanvas{display:block;touch-action:none;border-radius:6px;cursor:crosshair;max-width:100%}
+.wb-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 2px 0}
+.wb-legend b{font-size:15px}
 </style></head>
 <body class="locked"><div id="authGate"><div class="authcard">
 <div id="authForm">
@@ -89,8 +102,9 @@ body.locked .app{display:none}
 <section id="reports" class="view"><div class="sectionhead"><h2>Business summary</h2></div><div class="card"><div class="field"><label>Period</label><select id="reportRange" onchange="toggleReportCustom()"><option value="month">This month</option><option value="30">Last 30 days</option><option value="all">All time</option><option value="custom">Custom range</option></select><div id="reportCustomWrap" style="display:none;margin-top:10px"><div class="two"><div class="field"><label>From</label><input id="reportFrom" type="date" onchange="renderBusinessReport()"></div><div class="field"><label>To</label><input id="reportTo" type="date" onchange="renderBusinessReport()"></div></div></div></div><div id="businessReport"></div></div><div class="sectionhead"><h2>Progress reports</h2></div><div class="card"><div class="field"><label>Choose player</label><select id="reportClient" onchange="renderReport()"></select></div><div id="reportBody"></div></div><div class="sectionhead"><h2>Lessons spreadsheet</h2></div><div class="card"><p class="subtle" style="margin-top:0">Export every recorded lesson as a spreadsheet file (CSV — opens in Excel, Google Sheets, or Numbers). One row per player per lesson. Tick only the fields you want included.</p><div class="field"><label>Period</label><select id="csvRange" onchange="toggleCsvCustom()"><option value="month">This month</option><option value="30">Last 30 days</option><option value="all" selected>All time</option><option value="custom">Custom range</option></select><div id="csvCustomWrap" style="display:none;margin-top:10px"><div class="two"><div class="field"><label>From</label><input id="csvFrom" type="date"></div><div class="field"><label>To</label><input id="csvTo" type="date"></div></div></div></div><div id="csvFields" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0"></div><button class="btn" style="width:100%" onclick="exportLessonsCsv()">Export lessons spreadsheet</button></div>
 <div class="sectionhead"><h2>Backup</h2></div><div class="card"><p class="subtle" style="margin-top:0">Download a full copy of your RallyCoach data (players, lessons, packages, payments, evaluations, notes) as a file you can keep somewhere safe. Do this regularly — it is your backup.</p><button class="btn" style="width:100%" onclick="exportBackup()">Export all data</button></div></section>
 <section id="profile" class="view"><button class="back" onclick="showView('clients')">← All players</button><div id="profileBody"></div></section>
+<section id="whiteboard" class="view"><div class="sectionhead"><h2>Whiteboard</h2><span class="subtle">Draw plays &middot; X &amp; O</span></div><div id="wbWrap"><div class="wb-toolbar" role="toolbar" aria-label="Whiteboard tools"><button type="button" class="wb-tool active" data-wbtool="draw" onclick="wbSetTool('draw')">&#9998; Draw</button><button type="button" class="wb-tool" data-wbtool="x" onclick="wbSetTool('x')"><span class="sw" style="background:#0a2b36"></span>X</button><button type="button" class="wb-tool" data-wbtool="o" onclick="wbSetTool('o')"><span class="sw" style="background:#65a30d"></span>O</button><button type="button" class="wb-tool" data-wbtool="arrow" onclick="wbSetTool('arrow')">&rarr; Arrow</button><button type="button" class="wb-tool" data-wbtool="eraser" onclick="wbSetTool('eraser')">Eraser</button><button type="button" class="wb-tool" onclick="wbUndo()">&#8617; Undo</button><button type="button" class="wb-tool danger" onclick="wbClear()">Clear</button><button type="button" class="wb-tool" id="wbFsBtn" onclick="wbToggleFullscreen()">&#9974; Full screen</button></div><div id="wbStage"><canvas id="wbCanvas" aria-label="Pickleball court whiteboard"></canvas></div><div class="wb-legend"><span><b style="color:#0a2b36">X</b> Your team</span><span><b style="color:#65a30d">O</b> Opponents</span><span><b style="color:#e8590c">&mdash;</b> Movement / shot</span></div><p class="hint">Tap X or O to place a player, then drag it to move it. Draw or drag an arrow to show movement. Eraser: tap a mark or drag over a line to remove it. Your board is saved on this device automatically and comes back when you reopen the Board tab &mdash; even offline.</p></div></section>
 </main></div>
-<nav class="nav"><div class="navinner"><button class="active" data-view="dashboard" onclick="showView('dashboard')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></b>Home</button><button data-view="clients" onclick="showView('clients')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M17.8 15.4c2 .6 3.2 2 3.7 4.1"/></svg></b>Players</button><button onclick="openLesson()"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></b>Lesson</button><button data-view="groups" onclick="showView('groups')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="9" r="2.8"/><circle cx="16.5" cy="9" r="2.8"/><path d="M1.8 19.5c.6-2.8 2.9-4.4 5.7-4.4s5.1 1.6 5.7 4.4M13.9 15.6c.9-.4 1.7-.5 2.6-.5 2.8 0 5.1 1.6 5.7 4.4"/></svg></b>Groups</button><button data-view="evaluations" onclick="showView('evaluations')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5a3 3 0 0 1 6 0M9 12l2 2 4-4"/></svg></b>Evaluate</button><button data-view="reports" onclick="showView('reports')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg></b>Reports</button></div></nav>
+<nav class="nav"><div class="navinner"><button class="active" data-view="dashboard" onclick="showView('dashboard')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></b>Home</button><button data-view="clients" onclick="showView('clients')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M17.8 15.4c2 .6 3.2 2 3.7 4.1"/></svg></b>Players</button><button onclick="openLesson()"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></b>Lesson</button><button data-view="groups" onclick="showView('groups')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="9" r="2.8"/><circle cx="16.5" cy="9" r="2.8"/><path d="M1.8 19.5c.6-2.8 2.9-4.4 5.7-4.4s5.1 1.6 5.7 4.4M13.9 15.6c.9-.4 1.7-.5 2.6-.5 2.8 0 5.1 1.6 5.7 4.4"/></svg></b>Groups</button><button data-view="evaluations" onclick="showView('evaluations')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5a3 3 0 0 1 6 0M9 12l2 2 4-4"/></svg></b>Evaluate</button><button data-view="reports" onclick="showView('reports')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-8"/></svg></b>Reports</button><button data-view="whiteboard" onclick="showView('whiteboard')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></b>Board</button></div></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Add player</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -110,7 +124,7 @@ function setCheckinDays(v){v=+v;if(!(v>0))v=30;localStorage.setItem('rc_checkin_
 function needCheckin(c){if(!c.last)return true;let d=new Date();d.setDate(d.getDate()-checkinDays());let ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return c.last<ds}
 function avg(c){let v=skills.concat(['Forehand','Backhand'].flatMap(sd=>SIDE_SKILLS.map(k=>sd+' '+k))).map(k=>(c.ratings||{})[k]).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:0}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 var playerQuickFilter=null;function goPlayers(f){playerQuickFilter=f;window._keepQF=true;showView('clients');window._keepQF=false;renderClients()}function clearQuickFilter(){playerQuickFilter=null;renderClients()}
-function showView(v){if(v==='clients'&&!window._keepQF)playerQuickFilter=null;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='evaluations')fillSelect('evalClient');if(v==='groups')renderGroups();if(v==='reports'){fillSelect('reportClient');toggleReportCustom();renderReport();fillCsvFields()}}
+function showView(v){if(v==='clients'&&!window._keepQF)playerQuickFilter=null;document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(v).classList.add('active');document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='evaluations')fillSelect('evalClient');if(v==='whiteboard'){wbInit();wbResize();}if(v==='groups')renderGroups();if(v==='reports'){fillSelect('reportClient');toggleReportCustom();renderReport();fillCsvFields()}}
 function fillSelect(id){let el=document.getElementById(id),old=el.value;el.innerHTML=clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')+(id==='evalClient'?'<option value="__add__">＋ Add a player…</option>':'');if(clients.some(c=>c.id===old))el.value=old}
 function openEvalFor(id){showView('evaluations');let s=document.getElementById('evalClient');if(s)s.value=id;renderEvaluation()}
 function hasRatings(c){return skills.concat(['Forehand','Backhand'].flatMap(sd=>SIDE_SKILLS.map(k=>sd+' '+k))).some(k=>((c.ratings||{})[k]||0)>0)}
@@ -499,5 +513,99 @@ if('serviceWorker' in navigator){
 <script>
 document.addEventListener('focusin',e=>{if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))document.body.classList.add('input-open')});
 document.addEventListener('focusout',()=>{setTimeout(()=>{let a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))document.body.classList.remove('input-open')},50)});
+</script>
+<script>
+/* --- RallyCoach Whiteboard (v42) --- */
+/* Court: 20 ft wide x 44 ft long, portrait. All drawing is stored in
+   court-relative coordinates (0..1), so resize / rotation is lossless.
+   One board only, saved on this device in localStorage. No Supabase. */
+var WB_KEY='rallycoach_whiteboard_v1';
+var WB_X='#0a2b36', WB_O='#65a30d', WB_DRAW='#e8590c';
+var wbTool='draw', wbBoard={strokes:[],arrows:[],marks:[]}, wbHistory=[], wbInitDone=false;
+var wbDrag=null, wbPreview=null, wbMovedMark=false;
+function wbCanvas(){return document.getElementById('wbCanvas')}
+function wbSave(){try{localStorage.setItem(WB_KEY,JSON.stringify(wbBoard))}catch(e){}}
+function wbLoad(){try{var raw=localStorage.getItem(WB_KEY);if(!raw)return;var b=JSON.parse(raw);if(b&&Array.isArray(b.strokes)&&Array.isArray(b.arrows)&&Array.isArray(b.marks))wbBoard=b}catch(e){}}
+function wbPushHistory(){wbHistory.push(JSON.stringify(wbBoard));if(wbHistory.length>50)wbHistory.shift()}
+function wbUndo(){if(!wbHistory.length){toast('Nothing to undo');return}wbBoard=JSON.parse(wbHistory.pop());wbSave();wbDraw()}
+function wbClear(){openConfirm('Clear board?','This erases every line, arrow, X and O on the board. This cannot be undone.','Clear board',function(){wbPushHistory();wbBoard={strokes:[],arrows:[],marks:[]};wbSave();wbDraw();toast('Board cleared')})}
+function wbSetTool(t){wbTool=t;wbDrag=null;wbPreview=null;document.querySelectorAll('[data-wbtool]').forEach(function(b){b.classList.toggle('active',b.dataset.wbtool===t)});wbDraw()}
+function wbToggleFullscreen(){var w=document.getElementById('wbWrap');if(!w)return;if(document.fullscreenElement){document.exitFullscreen().catch(function(){})}else if(w.requestFullscreen){w.requestFullscreen().catch(function(){toast('Full screen is not available here')})}}
+document.addEventListener('fullscreenchange',function(){var b=document.getElementById('wbFsBtn');if(b)b.innerHTML=document.fullscreenElement?'&#10005; Exit full screen':'&#9974; Full screen';wbResize()});
+/* Size the canvas from its container: court aspect 20:44 (height = width x 2.2).
+   In full screen, also fit the available height. */
+function wbResize(){var c=wbCanvas();if(!c||!document.getElementById('whiteboard').classList.contains('active'))return;var stage=document.getElementById('wbStage');var wrap=document.getElementById('wbWrap');var availW=stage.clientWidth||wrap.clientWidth||320;var w=Math.min(availW,560);var h=w*2.2;if(document.fullscreenElement){var tb=wrap.querySelector('.wb-toolbar');var availH=window.innerHeight-(tb?tb.offsetHeight:60)-90;if(availH>200&&h>availH){h=availH;w=h/2.2}}var dpr=window.devicePixelRatio||1;c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);wbDraw()}
+function wbPoint(e){var c=wbCanvas(),r=c.getBoundingClientRect();return{x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+function wbDist(a,b){var dx=(a.x-b.x)*20,dy=(a.y-b.y)*44;return Math.sqrt(dx*dx+dy*dy)} /* distance in feet */
+function wbNearMark(p,ft){var best=null,bd=1e9;wbBoard.marks.forEach(function(m){var d=wbDist(p,m);if(d<bd){bd=d;best=m}});return bd<=(ft||1.6)?best:null}
+function wbEraseAt(p){var r=1.2;var before=wbBoard.strokes.length+wbBoard.arrows.length+wbBoard.marks.length;wbBoard.marks=wbBoard.marks.filter(function(m){return wbDist(p,m)>r});wbBoard.strokes=wbBoard.strokes.filter(function(s){return !s.pts.some(function(q){return wbDist(p,q)<=r})});wbBoard.arrows=wbBoard.arrows.filter(function(a){var n=24,hit=false;for(var i=0;i<=n;i++){var q={x:a.x1+(a.x2-a.x1)*i/n,y:a.y1+(a.y2-a.y1)*i/n};if(wbDist(p,q)<=r){hit=true;break}}return !hit});return (wbBoard.strokes.length+wbBoard.arrows.length+wbBoard.marks.length)!==before}
+function wbDraw(){
+  var c=wbCanvas();if(!c)return;var ctx=c.getContext('2d');var W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+  var sx=W/20, sy=H/44; /* px per foot */
+  function X(ft){return ft*sx} function Y(ft){return ft*sy}
+  /* Surround + court surface */
+  ctx.fillStyle='#dcebe9';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#eef7f5';ctx.fillRect(X(0),Y(0),X(20),Y(44));
+  /* Kitchen zones (7 ft each side of the net) */
+  ctx.fillStyle='#bfe3de';ctx.fillRect(X(0),Y(15),X(20),Y(7));ctx.fillRect(X(0),Y(22),X(20),Y(7));
+  /* Court lines */
+  ctx.strokeStyle='#0a2b36';ctx.lineWidth=Math.max(2,sx*0.12);ctx.lineJoin='round';
+  ctx.strokeRect(X(0),Y(0),X(20),Y(44));           /* baselines + sidelines */
+  ctx.beginPath();ctx.moveTo(X(0),Y(15));ctx.lineTo(X(20),Y(15));ctx.moveTo(X(0),Y(29));ctx.lineTo(X(20),Y(29));ctx.stroke(); /* kitchen lines */
+  ctx.beginPath();ctx.moveTo(X(10),Y(0));ctx.lineTo(X(10),Y(15));ctx.moveTo(X(10),Y(29));ctx.lineTo(X(10),Y(44));ctx.stroke(); /* centerlines */
+  /* Net (thicker, across the middle) */
+  ctx.strokeStyle='#082631';ctx.lineWidth=Math.max(4,sx*0.22);ctx.beginPath();ctx.moveTo(X(0),Y(22));ctx.lineTo(X(20),Y(22));ctx.stroke();
+  /* Labels */
+  ctx.fillStyle='#0a7d8a';ctx.textAlign='center';ctx.textBaseline='middle';
+  var fs=Math.max(11,sx*0.85);ctx.font='800 '+fs+'px Inter,system-ui,sans-serif';
+  ctx.fillText('OPPONENTS',X(10),Y(2.2));
+  ctx.fillText('YOUR SIDE',X(10),Y(41.8));
+  ctx.fillStyle='#0a7d8a';ctx.font='700 '+Math.max(9,sx*0.6)+'px Inter,system-ui,sans-serif';
+  ctx.fillText('KITCHEN',X(10),Y(18.5));ctx.fillText('KITCHEN',X(10),Y(25.5));
+  /* Freehand strokes */
+  wbBoard.strokes.forEach(function(s){if(s.pts.length<2)return;ctx.strokeStyle=s.color||WB_DRAW;ctx.lineWidth=Math.max(3,sx*0.18);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(s.pts[0].x*20),Y(s.pts[0].y*44));for(var i=1;i<s.pts.length;i++)ctx.lineTo(X(s.pts[i].x*20),Y(s.pts[i].y*44));ctx.stroke()});
+  /* Arrows */
+  function drawArrow(a){var x1=X(a.x1*20),y1=Y(a.y1*44),x2=X(a.x2*20),y2=Y(a.y2*44);ctx.strokeStyle=WB_DRAW;ctx.fillStyle=WB_DRAW;ctx.lineWidth=Math.max(3,sx*0.18);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var ang=Math.atan2(y2-y1,x2-x1),len=Math.max(10,sx*0.9);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-len*Math.cos(ang-0.42),y2-len*Math.sin(ang-0.42));ctx.lineTo(x2-len*Math.cos(ang+0.42),y2-len*Math.sin(ang+0.42));ctx.closePath();ctx.fill()}
+  wbBoard.arrows.forEach(drawArrow);
+  if(wbPreview&&wbPreview.kind==='arrow')drawArrow(wbPreview);
+  if(wbPreview&&wbPreview.kind==='stroke'&&wbPreview.pts.length>1){ctx.strokeStyle=WB_DRAW;ctx.lineWidth=Math.max(3,sx*0.18);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(wbPreview.pts[0].x*20),Y(wbPreview.pts[0].y*44));for(var i=1;i<wbPreview.pts.length;i++)ctx.lineTo(X(wbPreview.pts[i].x*20),Y(wbPreview.pts[i].y*44));ctx.stroke()}
+  /* X / O marks */
+  var r=Math.max(10,sx*0.75);
+  wbBoard.marks.forEach(function(m){var cx=X(m.x*20),cy=Y(m.y*44);
+    if(m.kind==='x'){ctx.strokeStyle=WB_X;ctx.lineWidth=Math.max(3.5,sx*0.22);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-r,cy-r);ctx.lineTo(cx+r,cy+r);ctx.moveTo(cx+r,cy-r);ctx.lineTo(cx-r,cy+r);ctx.stroke()}
+    else{ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(5,sx*0.32);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle=WB_O;ctx.lineWidth=Math.max(3.5,sx*0.22);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()}});
+}
+function wbInit(){
+  if(wbInitDone)return;wbInitDone=true;wbLoad();
+  var c=wbCanvas();if(!c)return;
+  c.addEventListener('pointerdown',function(e){
+    e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(err){}
+    var p=wbPoint(e);
+    if(wbTool==='eraser'){wbPushHistory();if(wbEraseAt(p)){wbSave();wbDraw()}else{wbHistory.pop()}wbDrag={kind:'eraser'};return}
+    if(wbTool==='x'||wbTool==='o'){var m=wbNearMark(p);if(m){wbPushHistory();wbDrag={kind:'move',mark:m};wbMovedMark=false}else{wbPushHistory();var nm={kind:wbTool,x:p.x,y:p.y};wbBoard.marks.push(nm);wbDrag={kind:'move',mark:nm,newMark:true};wbMovedMark=true;wbSave();wbDraw()}return}
+    if(wbTool==='arrow'){wbDrag={kind:'arrow',start:p};wbPreview={kind:'arrow',x1:p.x,y1:p.y,x2:p.x,y2:p.y};return}
+    wbPushHistory();wbDrag={kind:'stroke',pts:[p]};wbPreview={kind:'stroke',pts:[p]};
+  });
+  c.addEventListener('pointermove',function(e){
+    if(!wbDrag)return;e.preventDefault();var p=wbPoint(e);
+    if(wbDrag.kind==='move'){wbDrag.mark.x=p.x;wbDrag.mark.y=p.y;wbMovedMark=true;wbDraw()}
+    else if(wbDrag.kind==='arrow'){wbPreview={kind:'arrow',x1:wbDrag.start.x,y1:wbDrag.start.y,x2:p.x,y2:p.y};wbDraw()}
+    else if(wbDrag.kind==='stroke'){var last=wbDrag.pts[wbDrag.pts.length-1];if(wbDist(p,last)>0.15){wbDrag.pts.push(p);wbPreview={kind:'stroke',pts:wbDrag.pts};wbDraw()}}
+    else if(wbDrag.kind==='eraser'){if(wbEraseAt(p)){wbSave();wbDraw()}}
+  });
+  function wbEnd(e){
+    if(!wbDrag)return;var d=wbDrag;wbDrag=null;
+    if(d.kind==='stroke'){wbPreview=null;if(d.pts.length>1){wbBoard.strokes.push({color:WB_DRAW,pts:d.pts});wbSave()}else{wbHistory.pop()}wbDraw()}
+    else if(d.kind==='arrow'){wbPreview=null;var len=wbDist(d.start,wbPoint(e));if(len>0.8){var p2=wbPoint(e);wbPushHistory();wbBoard.arrows.push({x1:d.start.x,y1:d.start.y,x2:p2.x,y2:p2.y});wbSave()}wbDraw()}
+    else if(d.kind==='move'){if(wbMovedMark)wbSave();else wbHistory.pop();wbDraw()}
+    else if(d.kind==='eraser'){wbDraw()}
+  }
+  c.addEventListener('pointerup',wbEnd);
+  c.addEventListener('pointercancel',function(){wbDrag=null;wbPreview=null;wbDraw()});
+  window.addEventListener('resize',wbResize);
+  window.addEventListener('orientationchange',function(){setTimeout(wbResize,250)});
+  if('ResizeObserver' in window){new ResizeObserver(function(){wbResize()}).observe(document.getElementById('wbStage'))}
+  wbResize();
+}
 </script>
 </body></html>
